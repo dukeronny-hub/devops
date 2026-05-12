@@ -1,0 +1,842 @@
+/* =========================================
+   NBC BANK FOUNDATION - MODERN CSS
+========================================= */
+
+/* GOOGLE FONT */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ROOT COLORS */
+
+:root{
+
+    --primary:#0A2342;
+    --secondary:#00C2A8;
+    --accent:#FDB913;
+    --light:#F4F7FC;
+    --white:#ffffff;
+    --dark:#1F2937;
+    --gray:#6B7280;
+
+    --shadow:
+    0 10px 30px rgba(0,0,0,0.08);
+
+}
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    overflow-x:hidden;
+    line-height:1.7;
+}
+
+/* CUSTOM SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#dfe9f3;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(
+        to bottom,
+        var(--secondary),
+        var(--primary)
+    );
+    border-radius:10px;
+}
+
+/* GLOBAL */
+
+a{
+    text-decoration:none;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+
+    background:rgba(10,35,66,0.85);
+
+    backdrop-filter:blur(12px);
+
+    transition:0.4s ease;
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-size:1.7rem;
+    font-weight:700;
+    color:var(--white);
+
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:var(--secondary);
+}
+
+/* NAV LINKS */
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    color:var(--white);
+    font-weight:500;
+    position:relative;
+    transition:0.3s;
+}
+
+.nav-links a::after{
+
+    content:'';
+    position:absolute;
+
+    width:0%;
+    height:2px;
+
+    background:var(--secondary);
+
+    left:0;
+    bottom:-6px;
+
+    transition:0.4s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.nav-links a:hover{
+    color:var(--secondary);
+}
+
+/* MOBILE MENU */
+
+.menu-btn{
+    display:none;
+    color:var(--white);
+    font-size:2rem;
+    cursor:pointer;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero{
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(10,35,66,0.82),
+        rgba(10,35,66,0.85)
+    ),
+    url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* HERO OVERLAY ANIMATION */
+
+.hero::before{
+
+    content:'';
+
+    position:absolute;
+    width:600px;
+    height:600px;
+
+    background:rgba(0,194,168,0.15);
+
+    border-radius:50%;
+
+    top:-200px;
+    right:-200px;
+
+    animation:float 8s infinite linear;
+}
+
+.hero::after{
+
+    content:'';
+
+    position:absolute;
+    width:400px;
+    height:400px;
+
+    background:rgba(253,185,19,0.15);
+
+    border-radius:50%;
+
+    bottom:-150px;
+    left:-150px;
+
+    animation:float 10s infinite linear reverse;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:var(--white);
+}
+
+.hero h1{
+    font-size:4.5rem;
+    font-weight:800;
+    margin-bottom:20px;
+    line-height:1.2;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+    font-size:1.2rem;
+    margin-bottom:40px;
+    color:#E5E7EB;
+}
+
+/* BUTTONS */
+
+.btn-group{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+
+    font-weight:600;
+    cursor:pointer;
+
+    position:relative;
+    overflow:hidden;
+
+    transition:0.4s ease;
+}
+
+.btn-primary{
+    background:var(--secondary);
+    color:var(--white);
+
+    box-shadow:
+    0 10px 20px rgba(0,194,168,0.3);
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+    box-shadow:
+    0 15px 30px rgba(0,194,168,0.45);
+}
+
+.btn-outline{
+    border:2px solid var(--white);
+    background:transparent;
+    color:var(--white);
+}
+
+.btn-outline:hover{
+    background:var(--white);
+    color:var(--primary);
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+section{
+    padding:100px 0;
+    position:relative;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:2.8rem;
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:var(--gray);
+    max-width:700px;
+    margin:auto;
+}
+
+/* =========================================
+   STATS
+========================================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.stat-card{
+
+    background:rgba(255,255,255,0.75);
+
+    backdrop-filter:blur(12px);
+
+    padding:40px;
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow);
+
+    transition:0.4s ease;
+}
+
+.stat-card:hover{
+
+    transform:
+    translateY(-10px)
+    scale(1.03);
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.12);
+}
+
+.stat-card h3{
+    font-size:3rem;
+    color:var(--secondary);
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.about{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(350px,1fr));
+
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+
+    border-radius:20px;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.12);
+
+    transition:0.5s;
+}
+
+.about img:hover{
+    transform:scale(1.03);
+}
+
+.about h2{
+    font-size:2.5rem;
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+/* =========================================
+   PILLARS
+========================================= */
+
+.pillars{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+}
+
+.pillar-card{
+
+    background:var(--white);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow);
+
+    border-top:5px solid var(--secondary);
+
+    transition:0.4s ease;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.pillar-card::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(0,194,168,0.08),
+        transparent
+    );
+
+    top:0;
+    left:-100%;
+
+    transition:0.5s;
+}
+
+.pillar-card:hover::before{
+    left:0;
+}
+
+.pillar-card:hover{
+    transform:translateY(-10px);
+}
+
+.pillar-card h3{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+/* =========================================
+   PROGRAMS
+========================================= */
+
+.programs{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+}
+
+.program-card{
+
+    background:var(--white);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+    transition:0.4s ease;
+}
+
+.program-card:hover{
+    transform:translateY(-10px);
+}
+
+.program-card img{
+
+    height:230px;
+    width:100%;
+
+    object-fit:cover;
+
+    transition:0.5s;
+}
+
+.program-card:hover img{
+    transform:scale(1.08);
+}
+
+.program-content{
+    padding:25px;
+}
+
+.program-content h3{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+/* =========================================
+   STRATEGY SECTION
+========================================= */
+
+.strategy{
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--primary),
+        #102A43
+    );
+
+    color:var(--white);
+}
+
+.strategy h2{
+    color:var(--white);
+}
+
+.strategy-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.strategy-box{
+
+    background:
+    rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(8px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    transition:0.4s;
+}
+
+.strategy-box:hover{
+
+    transform:translateY(-10px);
+
+    background:
+    rgba(0,194,168,0.2);
+}
+
+/* =========================================
+   STORIES
+========================================= */
+
+.stories{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+}
+
+.story{
+
+    background:var(--white);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow);
+
+    position:relative;
+
+    transition:0.4s;
+}
+
+.story:hover{
+    transform:translateY(-8px);
+}
+
+.story::before{
+
+    content:'“';
+
+    position:absolute;
+
+    top:10px;
+    left:20px;
+
+    font-size:5rem;
+
+    color:rgba(0,194,168,0.2);
+}
+
+/* =========================================
+   CTA
+========================================= */
+
+.cta{
+
+    background:
+    linear-gradient(
+        rgba(10,35,66,0.88),
+        rgba(10,35,66,0.9)
+    ),
+    url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    text-align:center;
+
+    color:var(--white);
+}
+
+.cta h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.cta p{
+    max-width:700px;
+    margin:auto;
+    margin-bottom:40px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer{
+
+    background:#081C33;
+
+    color:var(--white);
+
+    padding:80px 0 30px;
+}
+
+.footer-grid{
+
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:40px;
+}
+
+footer h3{
+    color:var(--secondary);
+    margin-bottom:20px;
+}
+
+footer ul{
+    list-style:none;
+}
+
+footer ul li{
+    margin-bottom:12px;
+}
+
+footer a{
+    color:#D1D5DB;
+    transition:0.3s;
+}
+
+footer a:hover{
+    color:var(--secondary);
+}
+
+.copyright{
+
+    margin-top:50px;
+
+    border-top:
+    1px solid rgba(255,255,255,0.1);
+
+    padding-top:20px;
+
+    text-align:center;
+}
+
+/* =========================================
+   SCROLL TOP BUTTON
+========================================= */
+
+.scroll-top{
+
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    background:var(--secondary);
+
+    color:var(--white);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    font-size:1.5rem;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:0.4s;
+
+    z-index:999;
+}
+
+.scroll-top.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* =========================================
+   ANIMATION CLASSES
+========================================= */
+
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s ease;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:992px){
+
+    .hero h1{
+        font-size:3.5rem;
+    }
+}
+
+@media(max-width:768px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+
+        position:absolute;
+
+        top:80px;
+        left:-100%;
+
+        width:100%;
+
+        background:var(--primary);
+
+        flex-direction:column;
+
+        padding:30px;
+
+        transition:0.4s;
+    }
+
+    .nav-links.active{
+        left:0;
+    }
+
+    .hero h1{
+        font-size:2.6rem;
+    }
+
+    .section-title h2{
+        font-size:2.2rem;
+    }
+
+    .cta h2{
+        font-size:2.3rem;
+    }
+}
+
+@media(max-width:500px){
+
+    .hero h1{
+        font-size:2rem;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .section-title h2{
+        font-size:1.8rem;
+    }
+}
