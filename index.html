@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NBC Bank Foundation | Empowering Tanzania</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      line-height:1.7;
+      color:#1f2937;
+      background:#f8fafc;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    img{
+      max-width:100%;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* NAVBAR */
+    nav{
+      background:#003B7A;
+      color:white;
+      padding:18px 0;
+      position:sticky;
+      top:0;
+      z-index:999;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-wrapper{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:1.6rem;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-links a{
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#FDB913;
+    }
+
+    /* HERO */
+    .hero{
+      background:
+      linear-gradient(rgba(0,59,122,0.8), rgba(0,59,122,0.8)),
+      url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1400&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      color:white;
+      padding:120px 0;
+      text-align:center;
+    }
+
+    .hero h1{
+      font-size:3.5rem;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      max-width:800px;
+      margin:auto;
+      margin-bottom:35px;
+    }
+
+    .btn-group{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:8px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn-primary{
+      background:#FDB913;
+      color:#003B7A;
+    }
+
+    .btn-primary:hover{
+      background:white;
+    }
+
+    .btn-outline{
+      border:2px solid white;
+      color:white;
+    }
+
+    .btn-outline:hover{
+      background:white;
+      color:#003B7A;
+    }
+
+    /* SECTION */
+    section{
+      padding:90px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      color:#003B7A;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#6b7280;
+      max-width:700px;
+      margin:auto;
+    }
+
+    /* IMPACT */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .stat-card{
+      background:white;
+      padding:35px;
+      border-radius:15px;
+      text-align:center;
+      box-shadow:0 8px 25px rgba(0,0,0,0.05);
+      transition:0.3s;
+    }
+
+    .stat-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .stat-card h3{
+      color:#003B7A;
+      font-size:2.2rem;
+      margin-bottom:10px;
+    }
+
+    /* ABOUT */
+    .about{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:50px;
+      align-items:center;
+    }
+
+    .about img{
+      border-radius:15px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .about-content h2{
+      color:#003B7A;
+      margin-bottom:20px;
+      font-size:2.2rem;
+    }
+
+    /* PILLARS */
+    .pillars{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .pillar-card{
+      background:white;
+      padding:35px;
+      border-radius:15px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.05);
+      border-top:5px solid #FDB913;
+      transition:0.3s;
+    }
+
+    .pillar-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .pillar-card h3{
+      color:#003B7A;
+      margin-bottom:15px;
+    }
+
+    /* PROGRAMS */
+    .programs{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .program-card{
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 8px 25px rgba(0,0,0,0.06);
+    }
+
+    .program-card img{
+      height:220px;
+      width:100%;
+      object-fit:cover;
+    }
+
+    .program-content{
+      padding:25px;
+    }
+
+    .program-content h3{
+      color:#003B7A;
+      margin-bottom:15px;
+    }
+
+    /* STRATEGY */
+    .strategy{
+      background:#003B7A;
+      color:white;
+    }
+
+    .strategy h2{
+      color:white;
+    }
+
+    .strategy-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .strategy-box{
+      background:rgba(255,255,255,0.08);
+      padding:30px;
+      border-radius:12px;
+      backdrop-filter:blur(5px);
+    }
+
+    /* STORIES */
+    .stories{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .story{
+      background:white;
+      padding:30px;
+      border-radius:15px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.05);
+    }
+
+    .story h4{
+      color:#003B7A;
+      margin-bottom:15px;
+    }
+
+    /* CTA */
+    .cta{
+      background:
+      linear-gradient(rgba(0,59,122,0.9), rgba(0,59,122,0.9)),
+      url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      color:white;
+      text-align:center;
+      padding:100px 20px;
+    }
+
+    .cta h2{
+      font-size:2.8rem;
+      margin-bottom:20px;
+    }
+
+    .cta p{
+      max-width:700px;
+      margin:auto;
+      margin-bottom:35px;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#001F3F;
+      color:white;
+      padding:70px 0 30px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+      margin-bottom:40px;
+    }
+
+    footer h3{
+      margin-bottom:20px;
+      color:#FDB913;
+    }
+
+    footer ul{
+      list-style:none;
+    }
+
+    footer ul li{
+      margin-bottom:10px;
+    }
+
+    footer ul li a{
+      color:#d1d5db;
+    }
+
+    footer ul li a:hover{
+      color:#FDB913;
+    }
+
+    .copyright{
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.1);
+      padding-top:20px;
+      color:#d1d5db;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.4rem;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="container nav-wrapper">
+      <div class="logo">NBC Bank Foundation</div>
+
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Programs</a>
+        <a href="#">Impact</a>
+        <a href="#">Partners</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Building Tanzania’s Inclusive Future</h1>
+
+      <p>
+        Empowering communities through financial inclusion, entrepreneurship,
+        education, innovation, and sustainable development aligned with Tanzania’s 2030 financial strategy.
+      </p>
+
+      <div class="btn-group">
+        <a href="#" class="btn btn-primary">Explore Our Impact</a>
+        <a href="#" class="btn btn-outline">Partner With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section>
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Our National Impact</h2>
+        <p>
+          Driving sustainable growth and inclusive opportunities across Tanzania.
+        </p>
+      </div>
+
+      <div class="stats">
+
+        <div class="stat-card">
+          <h3>26+</h3>
+          <p>Regions Reached</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>250K+</h3>
+          <p>Youth Empowered</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>50K+</h3>
+          <p>SMEs Supported</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>120K+</h3>
+          <p>Women Financial Literacy Beneficiaries</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section style="background:white;">
+    <div class="container about">
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1200&auto=format&fit=crop" alt="">
+      </div>
+
+      <div class="about-content">
+        <h2>Who We Are</h2>
+
+        <p>
+          NBC Bank Foundation is the social impact arm of NBC Tanzania committed to advancing financial inclusion,
+          entrepreneurship, education, sustainability, and community wellbeing across Tanzania.
+        </p>
+
+        <br>
+
+        <p>
+          Guided by Tanzania’s Financial Sector Development Master Plan 2030 and national development priorities,
+          the Foundation collaborates with communities, government institutions, and development partners to create lasting impact.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STRATEGIC PILLARS -->
+  <section>
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Our Strategic Pillars</h2>
+        <p>
+          Focused initiatives that support inclusive economic transformation.
+        </p>
+      </div>
+
+      <div class="pillars">
+
+        <div class="pillar-card">
+          <h3>Financial Inclusion</h3>
+          <p>
+            Expanding access to affordable financial services and digital financial literacy.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <h3>Entrepreneurship & SMEs</h3>
+          <p>
+            Supporting youth and women-led enterprises through mentorship and business development.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <h3>Education & Skills</h3>
+          <p>
+            Investing in digital learning, scholarships, STEM education, and vocational training.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <h3>Agriculture & Rural Prosperity</h3>
+          <p>
+            Strengthening agricultural value chains and financial awareness for farmers.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <h3>Climate & Sustainability</h3>
+          <p>
+            Supporting environmental protection and climate resilience initiatives.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <h3>Health & Community Wellbeing</h3>
+          <p>
+            Improving access to healthcare awareness and community support initiatives.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURED PROGRAMS -->
+  <section style="background:white;">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Featured Programs</h2>
+        <p>
+          Strategic initiatives transforming lives across Tanzania.
+        </p>
+      </div>
+
+      <div class="programs">
+
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="program-content">
+            <h3>NBC Digital Futures</h3>
+            <p>
+              Empowering youth with digital skills, innovation, and entrepreneurship training.
+            </p>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1521790797524-b2497295b8a0?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="program-content">
+            <h3>Women Rise Initiative</h3>
+            <p>
+              Supporting women entrepreneurs through financial literacy and business mentorship.
+            </p>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="program-content">
+            <h3>Green Tanzania Campaign</h3>
+            <p>
+              Promoting sustainability through tree planting and environmental awareness.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STRATEGY -->
+  <section class="strategy">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Aligned With Tanzania 2030 Vision</h2>
+
+        <p>
+          Supporting Tanzania’s national financial inclusion and sustainable development priorities.
+        </p>
+      </div>
+
+      <div class="strategy-grid">
+
+        <div class="strategy-box">
+          <h3>Digital Financial Inclusion</h3>
+          <p>
+            Accelerating adoption of digital financial services nationwide.
+          </p>
+        </div>
+
+        <div class="strategy-box">
+          <h3>Youth Employment</h3>
+          <p>
+            Creating pathways for entrepreneurship and innovation-driven jobs.
+          </p>
+        </div>
+
+        <div class="strategy-box">
+          <h3>Women Empowerment</h3>
+          <p>
+            Increasing economic participation and access to financial opportunities.
+          </p>
+        </div>
+
+        <div class="strategy-box">
+          <h3>SME Growth</h3>
+          <p>
+            Strengthening small businesses as drivers of national economic growth.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section>
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Impact Stories</h2>
+
+        <p>
+          Real stories of transformation across Tanzania.
+        </p>
+      </div>
+
+      <div class="stories">
+
+        <div class="story">
+          <h4>From Small Business to Growth</h4>
+
+          <p>
+            A women entrepreneur in Mwanza expanded her agribusiness after participating
+            in NBC Foundation financial literacy programs.
+          </p>
+        </div>
+
+        <div class="story">
+          <h4>Digital Skills for the Future</h4>
+
+          <p>
+            Students in Dodoma gained access to ICT labs and entrepreneurship training.
+          </p>
+        </div>
+
+        <div class="story">
+          <h4>Rural Financial Inclusion</h4>
+
+          <p>
+            Village savings groups improved resilience through digital finance education.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+
+    <div class="container">
+
+      <h2>Together We Can Build an Inclusive Tanzania</h2>
+
+      <p>
+        Join us in creating opportunities, empowering communities,
+        and driving sustainable development across Tanzania.
+      </p>
+
+      <div class="btn-group">
+        <a href="#" class="btn btn-primary">Partner With Us</a>
+        <a href="#" class="btn btn-outline">Apply for Support</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <h3>NBC Bank Foundation</h3>
+
+          <p>
+            Empowering Tanzania through financial inclusion,
+            innovation, entrepreneurship, and sustainability.
+          </p>
+        </div>
+
+        <div>
+          <h3>Quick Links</h3>
+
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Programs</a></li>
+            <li><a href="#">Impact Reports</a></li>
+            <li><a href="#">Partnerships</a></li>
+            <li><a href="#">News & Media</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Contact</h3>
+
+          <p>Dar es Salaam, Tanzania</p>
+          <p>Email: foundation@nbc.co.tz</p>
+          <p>Phone: +255 XXX XXX XXX</p>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 NBC Bank Foundation. All Rights Reserved.
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
